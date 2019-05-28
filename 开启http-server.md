@@ -3,9 +3,10 @@
 package main
 
 import (
-	"github.com/smtp-http/filemonitor_macmini/notify"
-	"github.com/smtp-http/filemonitor_macmini/config"
+	"github.com/smtp-http/filemonitor_macmini/conn"
 	"fmt"
+	"net/http"
+	"io/ioutil"
 )
 
 
@@ -18,10 +19,11 @@ import (
 
 func main() {
 
-	server := GetHttpServerInstance()
+	server := conn.GetHttpServerInstance()
 	server.AddHandleFunc("/hello",test)
-	server.StartServer(8100)
+	server.StartServer("8100")
 
 }
+
 
 ```
